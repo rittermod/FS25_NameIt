@@ -63,8 +63,7 @@ Name It lets you give proper names to your tractors, trailers, implements and ot
 
 ## Changelog
 
-### 0.0.1.0
-- Initial experimental release
+See [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
