@@ -3,8 +3,6 @@
 
     Placeable specialization that makes every building renameable by any farm, including ones
     whose own XML opts out. The game's rename dialog, event, save and network sync then apply.
-
-    Author: Ritter
 ]]
 
 RmPlaceableRenameable = {}

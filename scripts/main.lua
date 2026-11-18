@@ -3,8 +3,6 @@
 
     Loader for the NameIt mod: loads rmlib, the mod modules and, in dev checkouts,
     the test runner.
-
-    Author: Ritter
 ]]
 
 local modDirectory = g_currentModDirectory

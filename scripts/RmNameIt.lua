@@ -4,8 +4,6 @@
     Main module for the NameIt mod. Registers the vehicle and placeable specializations, adds
     them to the matching types once the type registries are validated, and holds the shared
     name helpers.
-
-    Author: Ritter
 ]]
 
 RmNameIt = {}

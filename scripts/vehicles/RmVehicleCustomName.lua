@@ -4,8 +4,6 @@
     Vehicle specialization holding an optional custom name. While set, getName returns it and
     getFullName returns "<custom name> (<brand> <original name>)". Persists in the vehicle's
     savegame entry; sent to joining clients.
-
-    Author: Ritter
 ]]
 
 RmVehicleCustomName = {}
