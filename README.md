@@ -53,7 +53,6 @@ Name It lets you give proper names to your tractors, trailers, implements and ot
 - Any farm can rename any building, including buildings it does not own
 - Some buildings and items cannot be selected in the construction menu, so they cannot be renamed
 - A building made of several parts, such as a building with a separate buy point, is renamed one part at a time
-- The vehicle details panel in the statistics shows the brand followed by the name, for example "FENDT BIG BOY"
 - Change Name has no gamepad binding
 
 ## Compatibility
