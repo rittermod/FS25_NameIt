@@ -56,6 +56,20 @@ local function createButton(screen)
     return button
 end
 
+---Remove the N key event a workshop open registered
+---@param screen table The workshop screen
+local function removeKeyEvent(screen)
+    local eventId = screen.rmNameItEventId
+    if eventId == nil then
+        Log:trace("KEY: no Change Name key event to remove")
+        return
+    end
+
+    g_inputBinding:removeActionEvent(eventId)
+    screen.rmNameItEventId = nil
+    Log:debug("KEY: removed Change Name from N in the workshop")
+end
+
 -- ============================================================================
 -- Public
 -- ============================================================================
@@ -192,34 +206,72 @@ function RmWorkshopNameButton.onPopulateCell(screen, _list, _section, index, cel
         RmVehicleCustomName.describeVehicle(vehicle))
 end
 
----Add the Change Name action to the menu actions, so N reaches the workshop button
----@param _mission table The mission
-function RmWorkshopNameButton.onLoadMapFinished(_mission)
-    if g_dedicatedServer ~= nil then
-        Log:trace("NAV: dedicated server, menu action not added")
+---Register N for the Change Name button when a screen that opens is the workshop
+---@param screen table The screen that opened
+function RmWorkshopNameButton.onScreenOpen(screen)
+    if not screen:isa(WorkshopScreen) then
+        Log:trace("KEY: opened screen is not the workshop, N not registered")
         return
     end
 
     local action = InputAction.RM_NAMEIT_CHANGE_NAME
-    if action == nil or Gui.NAV_ACTIONS == nil then
-        Log:warning("Cannot add RM_NAMEIT_CHANGE_NAME to the menu actions; N does nothing in the workshop")
+    if action == nil then
+        Log:trace("KEY: no input action, N not registered in the workshop")
         return
     end
 
-    if table.hasElement(Gui.NAV_ACTIONS, action) then
-        Log:trace("NAV: menu action already present")
+    -- Registered per open: an entry in the menu-wide action list takes N from every other menu too
+    local valid, eventId = g_inputBinding:registerActionEvent(action, screen,
+        RmWorkshopNameButton.onChangeNameAction, false, true, false, true)
+    if not valid then
+        if not screen.rmNameItWarnedKeyFailed then
+            screen.rmNameItWarnedKeyFailed = true
+            Log:warning("Could not register N for Change Name in the workshop; the button still works by click")
+        end
+        Log:trace("KEY: registration refused, event id '%s'", tostring(eventId))
         return
     end
 
-    table.insert(Gui.NAV_ACTIONS, action)
-    Log:debug("NAV: added RM_NAMEIT_CHANGE_NAME to the menu actions")
+    g_inputBinding:setActionEventTextVisibility(eventId, false)
+    screen.rmNameItEventId = eventId
+    Log:debug("KEY: registered Change Name on N in the workshop")
 end
 
----Release the Change Name button and remove its action from the menu actions when the mission ends
+---Fire the Change Name button from N while the button is active
+---@param screen table The workshop screen
+function RmWorkshopNameButton.onChangeNameAction(screen)
+    -- The key event fires whatever the button shows, so a hidden or disabled button is skipped here
+    local button = screen.rmNameItButton
+    if button == nil or not button:getIsActive() then
+        Log:trace("KEY: N ignored, Change Name button absent, hidden or disabled")
+        return
+    end
+
+    Log:trace("KEY: N fires Change Name")
+    button:sendAction()
+end
+
+---Remove N for Change Name when a screen that closes is the workshop
+---@param screen table The screen that closed
+function RmWorkshopNameButton.onScreenClose(screen)
+    if not screen:isa(WorkshopScreen) then
+        Log:trace("KEY: closed screen is not the workshop, nothing to remove")
+        return
+    end
+
+    removeKeyEvent(screen)
+end
+
+---Release the Change Name button and its N key event when the mission ends
 ---@param _mission table The mission
 function RmWorkshopNameButton.onMissionDelete(_mission)
     local screen = g_workshopScreen ---@type table|nil
-    if screen ~= nil and screen.rmNameItButton ~= nil then
+    if screen == nil then
+        Log:trace("BUTTON: no workshop screen, nothing to release")
+        return
+    end
+
+    if screen.rmNameItButton ~= nil then
         screen.rmNameItButton:delete()
         screen.rmNameItButton = nil
         Log:debug("BUTTON: released Change Name from the workshop screen")
@@ -227,17 +279,7 @@ function RmWorkshopNameButton.onMissionDelete(_mission)
         Log:trace("BUTTON: no Change Name button to release")
     end
 
-    local action = InputAction.RM_NAMEIT_CHANGE_NAME
-    if action == nil or Gui.NAV_ACTIONS == nil then
-        Log:trace("NAV: no menu action to remove")
-        return
-    end
-
-    if table.removeElement(Gui.NAV_ACTIONS, action) then
-        Log:debug("NAV: removed RM_NAMEIT_CHANGE_NAME from the menu actions")
-    else
-        Log:trace("NAV: menu action was not present")
-    end
+    removeKeyEvent(screen)
 end
 
 -- ============================================================================
@@ -252,8 +294,8 @@ WorkshopScreen.populateCellForItemInSection = Utils.appendedFunction(
     WorkshopScreen.populateCellForItemInSection,
     RmWorkshopNameButton.onPopulateCell
 )
-BaseMission.loadMapFinished = Utils.appendedFunction(
-    BaseMission.loadMapFinished,
-    RmWorkshopNameButton.onLoadMapFinished
-)
+-- Measured in game: a wrap on WorkshopScreen.onOpen/onClose never runs, while ScreenElement's
+-- open and close run for every screen, the workshop included
+ScreenElement.onOpen = Utils.appendedFunction(ScreenElement.onOpen, RmWorkshopNameButton.onScreenOpen)
+ScreenElement.onClose = Utils.appendedFunction(ScreenElement.onClose, RmWorkshopNameButton.onScreenClose)
 BaseMission.delete = Utils.appendedFunction(BaseMission.delete, RmWorkshopNameButton.onMissionDelete)
