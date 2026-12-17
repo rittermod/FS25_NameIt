@@ -30,12 +30,3 @@ source(modDirectory .. "scripts/RmNameIt.lua")
 source(modDirectory .. "scripts/events/RmVehicleNameEvent.lua")
 source(modDirectory .. "scripts/gui/RmWorkshopNameButton.lua")
 source(modDirectory .. "scripts/gui/RmStatisticsVehicleTitle.lua")
-
--- =============================================================================
--- TESTING (conditional - tests are excluded from release builds)
--- =============================================================================
-
-local testRunnerPath = modDirectory .. "scripts/tests/RmTestRunner.lua"
-if fileExists(testRunnerPath) then
-    source(testRunnerPath)
-end
