@@ -7,14 +7,24 @@
     </title>
     <description>
         <en><![CDATA[
-You know that red tractor you've called "Big Boy" since the day you bought it? And the old barn, aptly known as "The Old Barn"? But the game insists on calling them by their brand and model names. That's just rude.
+Name It lets you give your tractors, trailers and implements proper names, and rename the buildings the game normally won't let you rename.
 
-Name It lets you assign proper names to your tractors, trailers, implements, and other farm equipment. It also lets you rename placeables the game normally won't let you rename, because a building shouldn't have to settle for Shed 12x18.
+You know that red tractor you've called "Big Boy" since the day you bought it? And the old barn, aptly known as "The Old Barn"? But the game insists on calling them by their brand and model names. That's just rude, and a building shouldn't have to settle for Shed 12x18 either. Now you can take Big Boy to The Old Barn to fetch hay for the girls at The Wool Office.
 
-Rename vehicles and implements on the workshop screen. Rename buildings, silos, and other *selectable* placeables in the construction menu. Now you can take Big Boy to The Old Barn to fetch hay for the girls at The Wool Office.
-(Some buildings and items are not selectable and cannot be renamed.)
+Features:
+- Rename vehicles and implements from the workshop screen (the dealer, your own workshop or the mobile workshop) with the Change Name button, default key N
+- A named vehicle shows as "Big Boy (Fendt 724 Vario)" in the HUD, the statistics, the sell dialog and the workshop list, and as "Big Boy" in the map vehicle list
+- Rename every building you can select in the construction menu, including the ones the game does not let you rename, such as map buildings and selling points
+- A renamed pallet shop shows its name as the shop title
+- Names are saved with your savegame
+- Multiplayer: every player sees the same names, and players who join later get them too
 
-Documentation: https://github.com/rittermod/FS25_NameIt
+Notes:
+- This is a proof of concept: features and keybindings may change
+- Contract (mission) vehicles cannot be renamed
+- In multiplayer, you can rename only your own farm's vehicles, and only with the Buy vehicles permission
+
+Source: https://github.com/rittermod/FS25_NameIt
 
 Changelog:
 0.0.2.0:
